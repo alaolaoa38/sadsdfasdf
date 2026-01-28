@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Red+Hat+Mono:wght@400;700&family=Zen+Kaku+Gothic+Antique:wght@300;400&family=Syne+Mono&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #111116;
+            --bg-card: #1a1a20;
+            --accent-red: #ff2e4c;
+            --accent-cyan: #00f7ff;
+            --accent-yellow: #ffd600;
+            --text-primary: #f0f0f0;
+            --text-secondary: #8888a0;
+            --border-color: #2a2a35;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            --gradient-main: linear-gradient(135deg, #ff2e4c, #ffd600, #00f7ff);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Zen Kaku Gothic Antique', sans-serif; /* Cakra Normal */
+            line-height: 1.5;
+        }
+        
+        /* Минималистичный фон с линиями */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                linear-gradient(135deg, 
+                    transparent 0%, 
+                    rgba(255, 46, 76, 0.03) 25%, 
+                    rgba(0, 247, 255, 0.03) 75%, 
+                    transparent 100%
+                ),
+                var(--bg-primary);
+        }
+        
+        .line-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to right, 
+                    transparent 49%, 
+                    rgba(0, 247, 255, 0.05) 50%, 
+                    transparent 51%
+                );
+            background-size: 100px 100%;
+            opacity: 0.2;
+        }
+        
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Контент */
+        .content {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Логотип */
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        
+        .logo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-red);
+            filter: drop-shadow(0 0 10px rgba(255, 46, 76, 0.5));
+        }
+        
+        .logo-text {
+            font-size: 3.8rem;
+            font-family: 'Oswald', sans-serif; /* Murs Gothic Wide Dark */
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-main);
+        }
+        
+        .logo-subtext {
+            font-size: 1.1rem;
+            font-family: 'Zen Kaku Gothic Antique', sans-serif; /* Cakra Normal */
+            color: var(--text-secondary);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        
+        /* Главная карточка */
+        .main-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 3rem;
+            width: 100%;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .main-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+        
+        .card-title {
+            font-size: 2.5rem;
+            font-family: 'Press Start 2P', cursive; /* Desyatiy Bold */
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-subtitle {
+            font-size: 1.2rem;
+            font-family: 'Zen Kaku Gothic Antique', sans-serif; /* Cakra Normal */
+            font-weight: 300; /* Deledda Thin */
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Кнопка */
+        .reveal-btn {
+            background: transparent;
+            color: var(--accent-red);
+            border: 2px solid var(--accent-red);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-family: 'Oswald', sans-serif; /* Murs Gothic Wide Dark */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 2px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+        
+        .reveal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 46, 76, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .reveal-btn:hover::before {
+            left: 100%;
+        }
+        
+        .reveal-btn:hover {
+            background: rgba(255, 46, 76, 0.1);
+            box-shadow: 0 0 20px rgba(255, 46, 76, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* Индикатор загрузки */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 300px;
+            animation: fadeIn 0.3s ease forwards;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .loading-spinner-inner {
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top-color: var(--accent-red);
+            border-right-color: var(--accent-yellow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loading-text {
+            font-family: 'Red Hat Mono', monospace; /* Menlo Bold */
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+            width: 30px;
+            text-align: left;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+            color: var(--accent-cyan);
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Меню контактов */
+        .contacts-container {
+            display: none;
+            width: 100%;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .contacts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .contacts-title {
+            font-size: 2rem;
+            font-family: 'Oswald', sans-serif; /* Murs Gothic Wide Dark */
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+        
+        .close-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            font-family: 'Red Hat Mono', monospace; /* Menlo Bold */
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 46, 76, 0.1);
+            color: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+        
+        /* Список контактов */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 5px 15px rgba(255, 214, 0, 0.1);
+        }
+        
+        .contact-name {
+            font-size: 1.5rem;
+            font-family: 'Syne Mono', monospace; /* Desyatiy Bold alternative */
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+        
+        .contact-emoji {
+            font-size: 1.3rem;
+        }
+        
+        .contact-number {
+            font-family: 'Red Hat Mono', monospace; /* Menlo Bold */
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+        
+        .hidden-part {
+            color: var(--accent-cyan);
+            background: rgba(0, 247, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 0 2px;
+            font-family: 'Red Hat Mono', monospace;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* Эффект свечения */
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px rgba(255, 46, 76, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.3));
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .main-card {
+                padding: 2rem;
+            }
+            
+            .logo-text {
+                font-size: 2.8rem;
+            }
+            
+            .logo-subtext {
+                letter-spacing: 4px;
+                font-size: 0.9rem;
+            }
+            
+            .card-title {
+                font-size: 1.8rem;
+            }
+            
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contacts-title {
+                font-size: 1.6rem;
+            }
+            
+            .reveal-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Эффект сканирования для линий */
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+        
+        .line-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            animation: scan 3s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Минималистичный фон -->
+    <div class="background"></div>
+    <div class="line-overlay"></div>
+    
+    <div class="container">
+        <div class="content">
+            <!-- Логотип -->
+            <div class="logo fade-in">
+                <i class="fab fa-telegram-plane logo-icon glow"></i>
+                <div class="logo-text">TELEGRAM CONTACT</div>
+                <div class="logo-subtext">КОНТАКТ АНАЛИЗ</div>
+            </div>
+            
+            <!-- Главная карточка -->
+            <div class="main-card fade-in" id="mainCard">
+                <h1 class="card-title">КАК МЕНЯ ЗАПИСАЛИ</h1>
+                <p class="card-subtitle">Узнайте под какими именами вас сохранили в Telegram контактах других пользователей</p>
+                <button class="reveal-btn" id="revealBtn">
+                    <i class="fas fa-radar btn-icon"></i>
+                    АНАЛИЗИРОВАТЬ
+                </button>
+            </div>
+            
+            <!-- Индикатор загрузки -->
+            <div class="loading-container" id="loadingContainer">
+                <div class="loading-spinner">
+                    <div class="loading-spinner-inner"></div>
+                </div>
+                <div class="loading-text">
+                    СКАНИРОВАНИЕ
+                    <span class="loading-dots"></span>
+                </div>
+            </div>
+            
+            <!-- Меню контактов -->
+            <div class="contacts-container" id="contactsContainer">
+                <div class="contacts-header">
+                    <h2 class="contacts-title">РЕЗУЛЬТАТЫ АНАЛИЗА</h2>
+                    <button class="close-btn" id="closeBtn">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <div class="contacts-grid" id="contactsGrid">
+                    <!-- Контакты будут сгенерированы скриптом -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Генератор случайных контактов
+        const funnyNames = [
+            "Диана СТАРК",
+            "Диана НЕЙРО",
+            "Диана ВОЙС",
+            "Диана КИБЕР",
+            "Диана СИГМА",
+            "Диана ФЛАЙ",
+            "Диана ВЕЙВ",
+            "Диана КОДЕКС",
+            "Диана БАЙТ",
+            "Диана НУЛЬ",
+            "Диана ПИКСЕЛЬ",
+            "Диана ГЛИТЧ",
+            "Диана ВЕКТОР",
+            "Диана КВАНТ",
+            "Диана СИНТ"
+        ];
+        
+        const emojis = ["🔴", "🔵", "🟡", "⚫", "⚪", "🟢", "🟣", "🟠", "💠", "🌀", "🌐", "📡", "🔗", "⛓️", "🧬", "🔬", "💾", "💿", "📟", "🎚️"];
+        
+        // Генерация номера телефона со скрытием после "79"
+        function generatePhoneNumber() {
+            const countryCode = "+7";
+            const firstDigits = "9" + Math.floor(Math.random() * 9 + 1);
+            const secondPart = Math.floor(Math.random() * 900 + 100).toString();
+            const lastDigits = Math.floor(Math.random() * 9000 + 1000).toString();
+            
+            // Скрываем 6 цифр после "79"
+            let hiddenPart = "";
+            for (let i = 0; i < 6; i++) {
+                hiddenPart += "•";
+            }
+            
+            return {
+                display: `${countryCode} ${firstDigits}<span class="hidden-part">${hiddenPart}</span>${lastDigits}`
+            };
+        }
+        
+        // Генерация одного контакта
+        function generateContact() {
+            const randomName = funnyNames[Math.floor(Math.random() * funnyNames.length)];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const phone = generatePhoneNumber();
+            
+            return {
+                name: randomName,
+                emoji: randomEmoji,
+                phone: phone
+            };
+        }
+        
+        // Генерация списка контактов
+        function generateContacts(count = 6) {
+            const contacts = [];
+            for (let i = 0; i < count; i++) {
+                contacts.push(generateContact());
+            }
+            return contacts;
+        }
+        
+        // Отображение контактов
+        function displayContacts() {
+            const contactsGrid = document.getElementById('contactsGrid');
+            const contacts = generateContacts(6);
+            
+            contactsGrid.innerHTML = '';
+            
+            contacts.forEach(contact => {
+                const contactCard = document.createElement('div');
+                contactCard.className = 'contact-card fade-in';
+                
+                contactCard.innerHTML = `
+                    <div class="contact-name">
+                        ${contact.name} <span class="contact-emoji">${contact.emoji}</span>
+                    </div>
+                    <div class="contact-number">${contact.phone.display}</div>
+                `;
+                
+                contactsGrid.appendChild(contactCard);
+            });
+        }
+        
+        // Показать индикатор загрузки
+        function showLoading() {
+            const mainCard = document.getElementById('mainCard');
+            const loadingContainer = document.getElementById('loadingContainer');
+            const contactsContainer = document.getElementById('contactsContainer');
+            
+            // Анимация исчезновения карточки
+            mainCard.style.opacity = '0';
+            mainCard.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                mainCard.style.display = 'none';
+                loadingContainer.style.display = 'flex';
+                
+                // Многоступенчатая загрузка
+                const loadingText = document.querySelector('.loading-text');
+                const phases = [
+                    "ДОСТУП К БАЗЕ",
+                    "АНАЛИЗ ДАННЫХ", 
+                    "ПОИСК КОНТАКТОВ",
+                    "ФОРМИРОВАНИЕ"
+                ];
+                
+                let phaseIndex = 0;
+                const phaseInterval = setInterval(() => {
+                    if (phaseIndex < phases.length) {
+                        loadingText.innerHTML = `${phases[phaseIndex]} <span class="loading-dots"></span>`;
+                        phaseIndex++;
+                    } else {
+                        clearInterval(phaseInterval);
+                        
+                        // Завершение загрузки
+                        setTimeout(() => {
+                            loadingContainer.style.opacity = '0';
+                            loadingContainer.style.transform = 'scale(0.95)';
+                            
+                            setTimeout(() => {
+                                loadingContainer.style.display = 'none';
+                                displayContacts();
+                                contactsContainer.style.display = 'block';
+                                
+                                // Плавная прокрутка
+                                contactsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 300);
+                        }, 800);
+                    }
+                }, 800);
+            }, 300);
+        }
+        
+        // Скрыть меню контактов
+        function hideContacts() {
+            const mainCard = document.getElementById('mainCard');
+            const contactsContainer = document.getElementById('contactsContainer');
+            
+            contactsContainer.style.opacity = '0';
+            contactsContainer.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                contactsContainer.style.display = 'none';
+                mainCard.style.display = 'block';
+                
+                setTimeout(() => {
+                    mainCard.style.opacity = '1';
+                    mainCard.style.transform = 'translateY(0)';
+                    mainCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }, 300);
+        }
+        
+        // Обработчики событий
+        document.getElementById('revealBtn').addEventListener('click', showLoading);
+        document.getElementById('closeBtn').addEventListener('click', hideContacts);
+        
+        // Инициализация
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelector('.logo').classList.add('fade-in');
+                document.getElementById('mainCard').classList.add('fade-in');
+            }, 100);
+            
+            // Динамические линии для фона
+            const background = document.querySelector('.background');
+            for (let i = 0; i < 15; i++) {
+                const line = document.createElement('div');
+                line.style.position = 'absolute';
+                line.style.width = '1px';
+                line.style.height = Math.random() * 100 + '%';
+                line.style.background = `rgba(${Math.random() > 0.5 ? '255,46,76' : '0,247,255'}, ${Math.random() * 0.1 + 0.05})`;
+                line.style.left = Math.random() * 100 + '%';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.opacity = Math.random() * 0.3 + 0.1;
+                background.appendChild(line);
+            }
+        });
+    </script>
+</body>
+</html>
